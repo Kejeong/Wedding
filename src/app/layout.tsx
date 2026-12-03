@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Pinyon_Script } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/data/wedding";
 import "./globals.css";
 
@@ -47,7 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         {adobeFontsKitId && <link rel="stylesheet" href={`https://use.typekit.net/${adobeFontsKitId}.css`} />}
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: 방문자·페이지뷰 집계 (배포 환경에서만 전송된다) */}
+        <Analytics />
+      </body>
     </html>
   );
 }
